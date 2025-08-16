@@ -1,0 +1,25 @@
+sequenceDiagram
+    participant User
+    participant Function as ProductAssistantFunction
+    participant Handler as QueryHandler
+    participant AI as OpenAI Service
+    participant Data as DataService
+    participant Cache as Redis/NullCache
+
+    User->>Function: POST /query
+    Function->>Function: Validate API Key (if enabled)
+    Function->>Cache: Get(key)
+    Cache-->>Function: Hit/Miss
+
+    alt Cache Hit
+        Function-->>User: Return Cached Result
+    else Cache Miss
+        Function->>Handler: Handle(query)
+        Handler->>AI: Parse(query)
+        AI-->>Handler: {product, attribute}
+        Handler->>Data: Lookup(product, attribute)
+        Data-->>Handler: value
+        Handler->>Cache: Set(key, value)
+        Handler-->>Function: status, body
+        Function-->>User: Response
+    end

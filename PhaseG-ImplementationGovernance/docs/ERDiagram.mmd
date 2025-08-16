@@ -1,0 +1,35 @@
+erDiagram
+    PRODUCT_DOCUMENT {
+        string designation
+        string title
+    }
+
+    DIMENSION {
+        string name
+        double value
+        string unit
+        string symbol
+    }
+
+    PERFORMANCE {
+        string name
+        string value
+        string unit
+        string symbol
+    }
+
+    PROPERTY {
+        string name
+        string value
+    }
+
+    LOGISTICS {
+        string name
+        string value
+        string unit
+    }
+
+    PRODUCT_DOCUMENT ||--o{ DIMENSION : has
+    PRODUCT_DOCUMENT ||--o{ PERFORMANCE : has
+    PRODUCT_DOCUMENT ||--o{ PROPERTY : has
+    PRODUCT_DOCUMENT ||--o{ LOGISTICS : has

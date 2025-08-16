@@ -1,0 +1,15 @@
+flowchart TD
+    A[User sends query] --> B[Azure Function: ProductAssistantFunction]
+    B --> C{Security enabled?}
+    C -->|Yes| D[Validate API key & Rate Limit]
+    D -->|Fail| E[Return 401/429]
+    C -->|No| F[Proceed]
+
+    F --> G{Check Cache}
+    G -->|Hit| H[Return cached response]
+    G -->|Miss| I[QueryHandler: Parse query via OpenAI]
+    I --> J[Lookup data in JSON via DataService]
+    J -->|Found| K[Return attribute value]
+    J -->|Not Found| L[Return 404]
+    K --> M[Cache result if Redis enabled]
+    M --> N[Return final response to User]

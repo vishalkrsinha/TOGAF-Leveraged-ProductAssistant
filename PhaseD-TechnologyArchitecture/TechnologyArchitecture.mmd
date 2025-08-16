@@ -1,0 +1,54 @@
+graph TD
+    %% Define Nodes
+    A[User Interface] --> B(Web/Mobile Client)
+    B --> C{API Gateway}
+    C --> D[Authentication Service]
+    C --> E[Microservice A]
+    C --> F[Microservice B]
+    C --> G[Microservice C]
+    D --> H[User Database]
+    E --> I[Data Store A]
+    F --> J[Data Store B]
+    G --> K[External API]
+
+    %% Define Subgraphs for logical grouping
+    subgraph Frontend
+        A
+        B
+    end
+
+    subgraph Backend Services
+        C
+        D
+        E
+        F
+        G
+    end
+
+    subgraph Data Stores
+        H
+        I
+        J
+    end
+
+    subgraph External
+        K
+    end
+
+    %% Flow descriptions
+    B -- "Requests" --> C
+    C -- "Auth Check" --> D
+    D -- "User Data" --> H
+    E -- "Reads/Writes" --> I
+    F -- "Reads/Writes" --> J
+    G -- "Integrates" --> K
+
+    %% Styling (optional)
+    classDef service fill:#f9f,stroke:#333,stroke-width:2px;
+    class E,F,G service;
+    classDef database fill:#ccf,stroke:#333,stroke-width:2px;
+    class H,I,J database;
+    classDef external fill:#afa,stroke:#333,stroke-width:2px;
+    class K external;
+
+    linkStyle 0 stroke:#f60,stroke-width:2px,fill:none,stroke-dasharray: 5 5;

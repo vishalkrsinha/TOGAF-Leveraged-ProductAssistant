@@ -1,0 +1,63 @@
+classDiagram
+    class ProductAssistantFunction {
+        +Run(req: HttpRequestData): HttpResponseData
+    }
+
+    class FeatureFlagsFunction {
+        +GetFlags()
+        +SetFlags()
+    }
+
+    class QueryHandler {
+        -IOpenAI ai
+        -IData data
+        -ICache cache
+        -ISecurityService security
+        +Handle(query: string): (status:int, body:string)
+    }
+
+    class DataService {
+        -List~ProductDocument~ docs
+        +Lookup(product: string, attribute: string): (bool, string?)
+    }
+
+    class OpenAiService {
+        +Parse(query: string): (product:string, attribute:string)?
+    }
+
+    class RedisCache {
+        +Get(key: string): string?
+        +Set(key: string, value: string, ttl: TimeSpan)
+        +IncrementAsync(key: string, ttl: TimeSpan): long
+        +Clear()
+    }
+
+    class NullCache
+
+    class SecurityService {
+        +ValidateApiKey(apiKey: string): bool
+        +AuthorizeFunction(name: string): bool
+    }
+
+    class FeatureFlagService {
+        +IsEnabled(flag: string): bool
+        +SetFlag(flag: string, enabled: bool)
+        +GetAllFlags(): Dictionary
+    }
+
+    ProductAssistantFunction --> QueryHandler
+    ProductAssistantFunction --> SecurityService
+    ProductAssistantFunction --> ICache
+    ProductAssistantFunction --> FeatureFlagService
+
+    QueryHandler --> IOpenAI
+    QueryHandler --> IData
+    QueryHandler --> ICache
+    QueryHandler --> ISecurityService
+
+    DataService --> ProductDocument
+    RedisCache --> ICache
+    NullCache --> ICache
+    SecurityService --> ISecurityService
+    OpenAiService --> IOpenAI
+    FeatureFlagService --> IFeatureFlagService

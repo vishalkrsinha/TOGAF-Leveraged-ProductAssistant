@@ -1,0 +1,58 @@
+%% classDiagram
+%%     class ProductQueryFunction {
+%%         +HandleRequest(query)
+%%     }
+%%     class OpenAIService {
+%%         +ExtractProductAndAttribute(query)
+%%     }
+%%     class DatasheetService {
+%%         +LoadDatasheets()
+%%         +FindAttribute(product, attribute)
+%%     }
+%%     class CacheService {
+%%         +Get(key)
+%%         +Set(key, value)
+%%     }
+%%     ProductQueryFunction --> OpenAIService : uses
+%%     ProductQueryFunction --> DatasheetService : uses
+%%     ProductQueryFunction --> CacheService : uses
+%%     DatasheetService --> "1..*" Datasheet : loads
+%%     class Datasheet {
+%%         -product
+%%         -attributes
+%%     }
+
+classDiagram
+    class ProductDocument {
+        +string designation
+        +string title
+        +List~Dim~ dimensions
+        +List~Perf~ performance
+        +List~Prop~ properties
+        +List~Logi~ logistics
+    }
+
+    class Dim {
+        +string name
+        +double value
+        +string unit
+        +string symbol
+    }
+
+    class Perf {
+        +string name
+        +object value
+        +string unit
+        +string symbol
+    }
+
+    class Prop {
+        +string name
+        +object value
+    }
+
+    class Logi {
+        +string name
+        +object value
+        +string unit
+    }

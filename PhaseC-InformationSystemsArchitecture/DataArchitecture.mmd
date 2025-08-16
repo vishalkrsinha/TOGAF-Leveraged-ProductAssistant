@@ -1,0 +1,36 @@
+graph LR
+    subgraph User Interaction
+        A["User Query (Text)"]
+    end
+
+    subgraph Data Processing & AI Layer
+        B{"OpenAI Extraction"}
+        C["Extracted Product/Attribute <br/> (JSON: {product, attribute})"]
+        D{"Data Validation & Lookup"}
+    end
+
+    subgraph Data Sources & Storage
+        E("(Product Datasheets <br/> (JSON Files))")
+        F["Cached Responses <br/> (Key-Value Pairs)"]
+    end
+
+    subgraph Output
+        G["Final Answer <br/> (Formatted Text)"]
+    end
+
+    A --> B
+    B -- Extracts --> C
+    C --> D
+    D -- Lookup & Validate --> E
+    D -- Check/Store --> F
+    E -- Provides Data --> D
+    F -- Provides Data (if hit) --> D
+    D -- Constructs --> G
+
+    style A fill:#D4EDDA,stroke:#28A745,stroke-width:2px,color:#000
+    style G fill:#D4EDDA,stroke:#28A745,stroke-width:2px,color:#000
+    style B fill:#F8D7DA,stroke:#DC3545,stroke-width:2px,color:#000
+    style D fill:#FFF3CD,stroke:#FFC107,stroke-width:2px,color:#000
+    style E fill:#E0BBE4,stroke:#957DAD,stroke-width:2px,color:#000
+    style F fill:#C3F0CC,stroke:#4CAF50,stroke-width:2px,color:#000
+    style C fill:#FFEBCD,stroke:#FF8C00,stroke-width:1px,color:#000

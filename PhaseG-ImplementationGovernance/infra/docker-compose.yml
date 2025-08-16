@@ -1,0 +1,17 @@
+services:
+  assistant:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    environment:
+      FUNCTIONS_WORKER_RUNTIME: "dotnet-isolated"
+      AzureWebJobsStorage: ""
+      APP_API_KEY: ${APP_API_KEY}                  
+      REDIS_URL: ${REDIS_URL}                    
+      AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
+      AZURE_OPENAI_DEPLOYMENT: ${AZURE_OPENAI_DEPLOYMENT}
+      AZURE_OPENAI_APIKEY: ${AZURE_OPENAI_APIKEY}
+      AZURE_OPENAI_API_VERSION: ${AZURE_OPENAI_API_VERSION}
+    ports: ["7071:80"]
+    volumes:
+      - ../data:/home/site/wwwroot/Data:ro

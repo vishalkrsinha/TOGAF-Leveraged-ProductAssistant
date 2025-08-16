@@ -1,0 +1,25 @@
+flowchart TD
+    User["End User / Client App"] --> APIFunc["Azure Function: ProductAssistantFunction"]
+    User --> FlagsFunc["Azure Function: FeatureFlagsFunction"]
+
+    APIFunc --> QueryHandler["QueryHandler"]
+    QueryHandler --> OpenAI["OpenAI Service (Parse Queries)"]
+    QueryHandler --> DataService["Data Service (JSON Files)"]
+
+    subgraph CacheLayer["Caching Layer"]
+        Redis["Redis Cache"]
+        NullCache["Null Cache (Fallback)"]
+    end
+
+    QueryHandler --> CacheLayer
+
+    subgraph SecurityLayer["Security Layer"]
+        ApiKey["API Key Validation"]
+        RateLimit["Rate Limiting"]
+    end
+
+    APIFunc --> SecurityLayer
+
+    DataService --> JSONFiles["Product Data (JSON documents)"]
+
+    FlagsFunc --> FeatureFlags["FeatureFlagService"]

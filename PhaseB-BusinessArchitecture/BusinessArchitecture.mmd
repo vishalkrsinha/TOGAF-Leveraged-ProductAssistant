@@ -1,0 +1,38 @@
+graph TD
+    subgraph Business Goal
+        BG[User Efficiency & Accuracy for Product Info Retrieval]
+    end
+
+    subgraph Key Business Capabilities
+        CAP1[Product Information Query]
+        CAP2[Product Data Access & Retrieval]
+        CAP3[Knowledge Delivery]
+        CAP4[Operational Efficiency]
+    end
+
+    subgraph Simplified Value Stream: SKF Product Data Inquiry-to-Answer
+        VS_T[User Requires Info] --> VS1(User Initiates Query)
+        VS1 --> VS2(Assistant Interprets Request)
+        VS2 --> VS3(Product Data Sourced)
+        VS3 --> VS4(Attribute Value Extracted)
+        VS4 --> VS5(Concise Answer Provided)
+        VS5 --> VS_O[User Obtains Info Quickly]
+    end
+
+    BG --> CAP1
+    BG --> CAP2
+    BG --> CAP3
+    BG --> CAP4
+
+    CAP1 -- Enables --> VS1
+    CAP2 -- Enables --> VS3
+    CAP3 -- Enables --> VS5
+    CAP4 -- Benefits from --> VS_O
+
+    style BG fill:#ADD8E6,stroke:#333,stroke-width:2px,color:#000
+    style CAP1 fill:#D8BFD8,stroke:#333,stroke-width:1px,color:#000
+    style CAP2 fill:#D8BFD8,stroke:#333,stroke-width:1px,color:#000
+    style CAP3 fill:#D8BFD8,stroke:#333,stroke-width:1px,color:#000
+    style CAP4 fill:#D8BFD8,stroke:#333,stroke-width:1px,color:#000
+    style VS_T fill:#90EE90,stroke:#333,stroke-width:1px,color:#000
+    style VS_O fill:#90EE90,stroke:#333,stroke-width:1px,color:#000

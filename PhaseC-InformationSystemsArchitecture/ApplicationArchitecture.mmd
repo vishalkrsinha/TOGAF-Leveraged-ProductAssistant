@@ -1,0 +1,60 @@
+graph TD
+    subgraph User Interface: Implicit
+        A["User HTTP Request <br/> (Query)"]
+    end
+
+    subgraph Azure Function App: SKF Product Assistant
+        direction LR
+        PA_FN["ProductAssistantFunction <br/> (HTTP Trigger)"]
+        subgraph Core Services
+            QM["Query Orchestrator"]
+            CM("Cache Manager")
+            OI["OpenAI Integrator"]
+            DL["Product Data Lookup Module"]
+            RG["Response Generator"]
+        end
+        CFG("(Configuration Manager)")
+    end
+
+    subgraph External Dependencies
+        OAI_API["Azure OpenAI API <br/> (LLM)"]
+        DS_Files("(Product Datasheets <br/> (JSON Files))")
+        Cache_Store["Cache Storage <br/> (In-Memory / Redis)"]
+    end
+
+    A --> PA_FN
+
+    PA_FN --> QM
+    QM --> CM
+    CM -- Check Cache --> Cache_Store
+    Cache_Store -- Cache Hit/Miss --> QM
+
+    QM -- If Cache Miss --> OI
+    OI -- Call --> OAI_API
+    OAI_API -- Extraction Result --> OI
+    OI -- Extracted Product/Attribute --> QM
+
+    QM --> DL
+    DL -- Lookup --> DS_Files
+    DS_Files -- Data --> DL
+    DL -- Found Data --> QM
+
+    QM --> RG
+    RG -- Format Answer --> QM
+
+    QM -- Store in Cache --> CM
+    CM --> Cache_Store
+
+    PA_FN -- Final Answer --> A
+
+    style A fill:#D4EDDA,stroke:#28A745,stroke-width:2px,color:#000
+    style OAI_API fill:#F8D7DA,stroke:#DC3545,stroke-width:2px,color:#000
+    style DS_Files fill:#E0BBE4,stroke:#957DAD,stroke-width:2px,color:#000
+    style Cache_Store fill:#C3F0CC,stroke:#4CAF50,stroke-width:2px,color:#000
+    style PA_FN fill:#ADD8E6,stroke:#333,stroke-width:2px,color:#000
+    style QM fill:#FFF3CD,stroke:#FFC107,stroke-width:1px,color:#000
+    style CM fill:#F0F8FF,stroke:#B0C4DE,stroke-width:1px,color:#000
+    style OI fill:#F0F8FF,stroke:#B0C4DE,stroke-width:1px,color:#000
+    style DL fill:#F0F8FF,stroke:#B0C4DE,stroke-width:1px,color:#000
+    style RG fill:#F0F8FF,stroke:#B0C4DE,stroke-width:1px,color:#000
+    style CFG fill:#D3D3D3,stroke:#696969,stroke-width:1px,color:#000
